@@ -1597,3 +1597,11 @@ html.theme-dark .hb-row a.tb-ic:hover,html.theme-dark .hb-row a.tb-ic:focus-visi
 [data-id="pa"] .hw-logo img,[data-id="dg"] .hw-logo img{width:100%;height:100%;object-fit:cover}
 @media (max-width: 991px) { .hb-row a.tb-mail { display: none; } .hb-row { grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); } }
 [data-id="keshawa"] .hw-logo img{width:86%;height:86%}
+/* Keshawa hover v3: logo film keyed onto the page colour, laptop kept clear below it */
+.ks-a-logo video[data-dkey]{position:absolute;width:1px;height:1px;opacity:0!important;pointer-events:none;-webkit-mask-image:none;mask-image:none}
+.ks-a-logo .ks-key{display:block;width:100%;height:auto;aspect-ratio:1}
+.ks-a-lap{top:max(calc(99vh - var(--kp) * 1.5 - var(--kl) * .579), calc(7vh + var(--kg) * .96 + 1.5vh))}
+/* Footer phone above the email */
+.hf-tel{display:flex;align-items:center;gap:.5em;width:max-content;margin-bottom:clamp(10px,1.2vw,20px);font-size:clamp(1.125rem,.75rem + 1.6vw,2.5rem);font-weight:500;letter-spacing:-0.02em;line-height:1.1;color:var(--page-muted);font-variant-numeric:tabular-nums;transition:color .3s var(--ease)}
+.hf-tel:hover{color:var(--yellow-500)}
+.hf-cc{display:inline-flex;align-items:center;font-size:max(10px,.42em);font-weight:500;letter-spacing:.08em;padding:.35em .7em;border:1px solid currentColor;border-radius:999px;line-height:1}

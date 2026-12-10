@@ -581,9 +581,14 @@
   var shown = false;
   function trigger() {
     var vh = window.innerHeight, z2 = document.querySelector("[data-zone-white]");
-    if (z2) return z2.getBoundingClientRect().top < vh * 0.6;
-    var first = document.querySelector("main > section");
-    return first ? first.getBoundingClientRect().bottom < vh * 0.5 : window.scrollY > vh * 0.8;
+    /* homepage: once the whole Branding section has scrolled up and Art direction leads the screen */
+    if (z2) {
+      var lists = document.querySelectorAll("[data-work-list]"), first = lists[0];
+      var last = first && first.lastElementChild;
+      return last ? last.getBoundingClientRect().bottom < 0 : z2.getBoundingClientRect().top < vh * 0.06;
+    }
+    /* project pages: once the opening screen (title, intro and first visual) is behind the reader */
+    return window.scrollY > vh * 0.9;
   }
   function check() {
     if (shown || !trigger()) return;

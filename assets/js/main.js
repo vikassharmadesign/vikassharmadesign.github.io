@@ -600,3 +600,34 @@
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && shown && !note.hidden) close(); });
   window.addEventListener("scroll", check, { passive: true });
 })();
+
+/* Keshawa hover: lift the logo film off its dark backdrop so it sits straight on the page colour */
+(function () {
+  var v = document.querySelector("video[data-dkey]"); if (!v) return;
+  var cv = v.parentNode.querySelector(".ks-key"), ctx = cv.getContext("2d", { willReadFrequently: true }), raf = 0;
+  function frame() {
+    if (v.readyState >= 2) {
+      ctx.drawImage(v, 0, 0, cv.width, cv.height);
+      var im = ctx.getImageData(0, 0, cv.width, cv.height), d = im.data, w = cv.width, h = cv.height;
+      var br = 0, bg = 0, bb = 0;
+      [[3, 3], [w - 4, 3], [3, h - 4], [w - 4, h - 4]].forEach(function (p) { var o = (p[1] * w + p[0]) * 4; br += d[o] / 4; bg += d[o + 1] / 4; bb += d[o + 2] / 4; });
+      for (var i = 0; i < d.length; i += 4) {
+        var r = d[i], g = d[i + 1], b = d[i + 2];
+        /* how far the pixel rises above the backdrop, as a share of the room left to white */
+        var a = Math.max((r - br) / (255 - br), (g - bg) / (255 - bg), (b - bb) / (255 - bb));
+        a = (a - 0.025) / 0.975;
+        if (a <= 0) { d[i + 3] = 0; continue; }
+        if (a > 1) a = 1;
+        d[i] = Math.min(255, br + (r - br) / a);
+        d[i + 1] = Math.min(255, bg + (g - bg) / a);
+        d[i + 2] = Math.min(255, bb + (b - bb) / a);
+        d[i + 3] = Math.round(a * 255);
+      }
+      ctx.putImageData(im, 0, 0);
+    }
+    if (!v.paused && !v.ended) raf = requestAnimationFrame(frame);
+  }
+  v.addEventListener("play", function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); });
+  v.addEventListener("seeked", function () { if (v.paused) frame(); });
+  v.addEventListener("ended", frame);
+})();

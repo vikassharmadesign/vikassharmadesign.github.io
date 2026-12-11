@@ -120,7 +120,7 @@ const IM={};let loaded=0;const NIMG=Object.keys(PARTS.img).length;for(const k in
 const BOX=PARTS.box;
 // rig constants (pixels, from the Figma master rig)
 const SAX={near:-1.7*Math.PI/180,far:21.9*Math.PI/180};const CC=[290,318],SH={far:[322,296],near:[252,318]},HIP={far:[314,338],near:[281,350]},FOOTX=296;
-const NOGROUND=new URLSearchParams(location.search).has('noground');const L1=114,L2=111,UA=65,FA=85,GROUND=547,HEADPIV=[292,292],ANTPIV=[366,84],CURLPIV=[142,158];
+const NOGROUND=new URLSearchParams(location.search).has('noground');const ZOOM=+(new URLSearchParams(location.search).get('zoom')||1),ZX=+(new URLSearchParams(location.search).get('zx')||0),RS=+(new URLSearchParams(location.search).get('res')||1);if(RS!==1){const c=document.getElementById('cv');c.width=c.height=600*RS;}const L1=114,L2=111,UA=65,FA=85,GROUND=547,HEADPIV=[292,292],ANTPIV=[366,84],CURLPIV=[142,158];
 const NEAR='#E5E5E5',FARC='#C7C7C7';
 const P={stride:190,lift:40,stance:0.56,bounce:12,dip:2,armSwing:28,elbow:24,headNod:3,headLag:0.05,hair:10,hairLag:0.09,shorts:6,shortsLag:0.03,hairSwing:7,hairSwingLag:0.125,strandBounce:5,hairWave:0.15,squash:3,keyTiming:0,slideLen:7,frames:24};
 const SL=[['stride','Stride',120,240,1,'px'],['lift','Foot lift',10,70,1,'px'],['stance','Foot on ground',0.5,0.66,0.01,''],['bounce','Body bounce',0,24,1,'px'],['dip','Extra dip on landing',0,10,1,'px'],['armSwing','Arm swing',0,45,1,'°'],['elbow','Elbow bend',0,50,1,'°'],['headNod','Head nod',0,8,0.5,'°'],['headLag','Head lag',0,0.15,0.01,''],['hair','Hair follow-through',0,25,1,'°'],['slideLen','Skid slide length (short ↔ long)',2,20,1,' fr'],['hairSwing','Hair swing',0,14,0.5,'px'],['hairSwingLag','Hair swing delay',0,0.25,0.01,''],['strandBounce','Strand bounce',0,10,0.5,'px'],['hairWave','Hair wave (root to tip delay)',0,0.35,0.01,''],['squash','Squash & stretch',0,8,0.5,'%'],['keyTiming','Key timing (early ↔ late down)',-1,1,0.1,''],['shorts','Shorts looseness',0,10,0.5,'°'],['shortsLag','Shorts delay',0,0.1,0.01,''],['frames','Frames per cycle',16,32,2,'']];
@@ -319,12 +319,13 @@ function drawChar(t,alpha){const R=pose(t);const U=R.U;ctx.save();ctx.globalAlph
  ctx.restore();ctx.restore();limb(R.arm_near,NEAR);ctx.restore();return R;}
 function sampleT(){const N=P.frames;const f=Math.floor(frame/rate)*rate;if(rate===3){const k=Math.round(frame/(N/8))%8;return k/8;}return (f%N)/N;}
 function render(){if(loaded<NIMG){requestAnimationFrame(render);return;}
- const N=P.frames;MWc=walkMods(gframe/fps);const t=sampleT();ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,600,600);ctx.fillStyle='#fff';ctx.fillRect(0,0,600,600);
+ const N=P.frames;MWc=walkMods(gframe/fps);const t=sampleT();ctx.setTransform(RS,0,0,RS,0,0);ctx.clearRect(0,0,600,600);ctx.fillStyle='#fff';ctx.fillRect(0,0,600,600);
  // ground + scrolling ticks (ground speed = stride / stance per cycle)
  if(!NOGROUND){ctx.strokeStyle='#C9D1D6';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,GROUND+23);ctx.lineTo(600,GROUND+23);ctx.stroke();}
  const travel=G.run?(G.a+G.b)*G.S/G.st:P.stride*MWc.stride/P.stance;let gpos=t*travel,spdA=1;if(gait==='skid'){const f=Math.round(t*SEQN)%SEQN;gpos=GP[f];spdA=f<SPR?1:skidV(f-SPR)/VS;}
  if(G.run&&speedLines){const r=rng(5);ctx.strokeStyle='rgba(150,175,200,0.45)';ctx.lineCap='round';for(let i=0;i<14;i++){const y=60+r()*420,L=60+r()*160,sp=2+r()*1.5,w=1+r()*2.5;const x0=600-(((gpos*sp)+r()*900)%900);ctx.lineWidth=w;ctx.globalAlpha=spdA;ctx.beginPath();ctx.moveTo(x0,y);ctx.lineTo(x0+L,y);ctx.stroke();}ctx.globalAlpha=1;}
  if(ground&&!NOGROUND){const off=((gpos)%60+60)%60;ctx.fillStyle='#9FB4C7';for(let x=-off;x<660;x+=60)ctx.fillRect(x,GROUND+28,24,4);}
+ if(ZOOM!==1)ctx.setTransform(ZOOM*RS,0,0,ZOOM*RS,(300*(1-ZOOM)+ZX)*RS,(GROUND+22)*(1-ZOOM)*RS);
  const sc=1-0.25*(bob(t)<0?-bob(t)/30:0);ctx.fillStyle='rgba(0,0,0,0.07)';ctx.beginPath();ctx.ellipse(CC[0]-14,GROUND+22,128*sc,18*sc,0,0,TAU);ctx.fill();
  if(onion){ctx.save();ctx.filter='opacity(0.28)';drawChar(((t-2/N)%1+1)%1,1);ctx.restore();}
  if(gait==='skid'){pose(t,false);drawSkidFX(SKF);}

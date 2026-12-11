@@ -1606,3 +1606,5 @@ html.theme-dark .hb-row a.tb-ic:hover,html.theme-dark .hb-row a.tb-ic:focus-visi
 .hf-tel{display:inline-flex;align-items:center;gap:.5em;font-size:clamp(1.125rem,.75rem + 1.6vw,2.5rem);font-weight:500;letter-spacing:-0.02em;line-height:1.1;color:var(--page-muted);font-variant-numeric:tabular-nums;transition:color .3s var(--ease)}
 .hf-tel:hover{color:var(--yellow-500)}
 .hf-cc{display:inline-flex;align-items:center;font-size:max(10px,.42em);font-weight:500;letter-spacing:.08em;padding:.35em .7em;border:1px solid currentColor;border-radius:999px;line-height:1}
+/* Character hover v4: loop re-rendered with room around the character (82% scale), box enlarged so she reads the same size */
+[data-art="cd"] .art-stage .cd-a-walk{aspect-ratio:900/750}

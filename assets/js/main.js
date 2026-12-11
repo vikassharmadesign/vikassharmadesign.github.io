@@ -281,7 +281,7 @@
       cw = Math.max(200, Math.min(vw * 0.32, vh * 0.66, vh - top - 12, vw * 0.955 - cx));
     }
     /* never sit on another title: slide right past any title it would cover */
-    var ar = aid === "ex" ? 478 / 1120 : aid === "pa" ? 600 / 760 : aid === "dg" ? 1 / 0.72 : 1;
+    var ar = aid === "ex" ? 478 / 1120 : aid === "pa" ? 600 / 760 : aid === "dg" ? 1 / 0.72 : aid === "cd" ? 750 / 900 : 1;
     var others = [];
     document.querySelectorAll("[data-work-list] [data-id]").forEach(function (o) { if (o !== cdLi && (o.closest("[data-zone-white]") || o.closest("[data-zone-green]"))) others.push(o.querySelector(".t").getBoundingClientRect()); });
     for (var pass = 0; pass < 3; pass++) {
@@ -296,7 +296,7 @@
     }
     if (aid === "cd" && !dry) {
       /* match the Okay icon size, keep clear of the right edge */
-      var tgt = Math.min(vw * 0.24, vh * 0.48) * 0.95;
+      var tgt = Math.min(vw * 0.24, vh * 0.48) * 0.95 / 0.84; /* the loop leaves room round her: she fills 84% of the frame width */
       if (cw > tgt) { cx += (cw - tgt) / 2; cw = tgt; }
       if (cx + cw > vw * 0.975) cw = vw * 0.975 - cx;
     }
@@ -306,7 +306,7 @@
     /* or the next section's pill, if one sits below this list */
     var myZone = cdLi.closest("[data-zone-white],[data-zone-green]");
     document.querySelectorAll(".hw-label").forEach(function (lb) { var t = lb.getBoundingClientRect().top; if (myZone && !myZone.contains(lb) && t > tr.bottom) floor = Math.min(floor, t - 20); });
-    var arF = aid === "ex" ? 478 / 1120 : aid === "pa" ? 600 / 760 : aid === "dg" ? 1 / 0.72 : 1;
+    var arF = aid === "ex" ? 478 / 1120 : aid === "pa" ? 600 / 760 : aid === "dg" ? 1 / 0.72 : aid === "cd" ? 750 / 900 : 1;
     if (top + cw * arF > floor) { var ncw2 = Math.max(120, (floor - top) / arF); cx += (cw - ncw2) / 2; cw = ncw2; }
     if (dry) return { cx: cx, top: top, cw: cw };
     var st = cdArt.querySelector(".art-stage");
